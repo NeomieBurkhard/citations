@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Flex sytem</title>
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			justify-content: center; /* Centre horizontalement sur l'écran */
+			align-items: center;     /* Centre verticalement sur l'écran */
+		}
+
+		#bg-video {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			object-fit: cover;
+			z-index: -1;
+		}
+
+		/* les row (rangees)*/
+		.row { display: flex; gap: 1rem; }
+		.row > * { flex: 1; }
+		/* les enfants du row (colonnes)*/
+
+		main.row {
+			flex-direction: row-reverse; /* Citations à gauche, KID ROCK à droite */
+			align-items: center;         /* Aligne verticalement les deux parties */
+			max-width: 1100px;           /* Garde le bloc bien centré au milieu */
+			width: 100%;
+			padding: 1rem;
+		}
+
+		/* Centre les colonnes de citations entre elles et leur texte */
+		main.row > .row {
+			justify-content: center;
+			text-align: center;
+		}
+
+		/* Aligne le nom à droite */
+		main.row > section {
+			text-align: right;
+		}
+	</style>
+</head>
+<body>
+
+	<video id="bg-video" src="Degrade.mp4" autoplay loop muted playsinline></video>
+
+	<main class="row">
+		<section>
+			<h1>KID ROCK</h1>
+		</section>
+		<div class="row">
+			<div>
+				If it sounds good, you’ll hear it.
+			</div>
+
+			<div>
+				If it looks good, you’ll see it.
+			</div>
+
+			<div>
+				If it’s marketed right, you’ll buy it.
+			</div>
+
+			<div>
+				But if it’s real, you’ll feel it.
+			</div>
+		</div>
+	</main>
+
+	<link rel="stylesheet" href="nav.css">
+	<nav id="panel">
+		<a href="citations-KENNY SHOPSIN.html">prev</a>
+		<a href="index.html">home</a>
+		<a href="citations-unknown.html">next</a>
+	</nav>
+
+</body>
+</html>
